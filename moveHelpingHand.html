@@ -622,13 +622,12 @@ Score -10 and terminate</p>
 <h2 style="color:black;">Doubles vs Ally</h2>
 <p style="color:black;">If the target's HP is 0% (after rounding):<br>
 Score -30 and terminate<br><br>
-If the target's HP is over 50%, or the target will move before both of its foes:<br>
+If the target's HP is over 50%, or the target will move first:<br>
 With a 25% (64/256) chance:<br>
 Score -1 and terminate<br>
-Else:<br>
-75% (192/256) chance of score +2 and terminate<br><br>
-Otherwise:<br>
-No scoring change and terminate</p>
+<b>This is a rare instance where if you do not hit the 25%,<br> you continue to the below lines rather than always terminate</b><br><br>
+If the target's HP is over 50%, or the target will move first:<br>
+75% (192/256) chance of score +2 and terminate</p>
 	
 </td></tr>
 <tr>
@@ -666,8 +665,8 @@ If the user doesn't know the move Baton Pass:<br>
 If it is the first turn of battle:<br>
 92.58% (237/256) chance of score +8 and terminate<br><br>
 If it is not the first turn of battle:<br>
-92.58% (237/256) chance of score +3 and terminate<br>
-<b>This is a rare instance where if you do not hit the 92.58%,<br> you continue to the below lines rather than always terminate</b><br><br>
+92.58% (237/256) chance of score +3 and continue<br>
+<b>This is a rare instance where if you do not hit the 92.58%,<br> you terminate rather than continue to the below lines</b><br><br>
 If the user's HP is under 60%:<br>
 Score -10 and terminate<br>
 Otherwise:<br>
