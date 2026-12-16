@@ -4,10 +4,68 @@
 	<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 	<meta charset="UTF-8">
 	<title>Platinum Kaizo AI Move Scoring</title>
-	<script type="text/javascript" src="index.js"></script>
 <meta name="viewport" content="width=600">
-	<link type="text/css" rel="stylesheet" href="index.css">
-</head>
+<style>
+body {background-color: #5E5E5E; color: white;}
+h1 {text-align:center; color: white;}
+h2 {text-align:center; color: white;}
+h3 {text-align:center; color: white;}
+p {text-align:center; color: white;}
+
+.dropbtn {
+  background-color: #3498DB;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+.dropbtn:hover, .dropbtn:focus {
+  background-color: #2980B9;
+}
+
+#myInput {
+  box-sizing: border-box;
+  background-image: url('searchicon.png');
+  background-position: 14px 12px;
+  background-repeat: no-repeat;
+  font-size: 16px;
+  padding: 14px 20px 12px 45px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+}
+
+#myInput:focus {outline: 3px solid #ddd;}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  height: 480px;
+  overflow: scroll;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown a:hover {background-color: #ddd;}
+
+.show {display: block;}
+</style></head>
 
 <body>
 <table>
@@ -485,6 +543,28 @@
 <a href="moveZenHeadbutt.html">Zen Headbutt</a>
   </div>
 </div>
+<script>
+/* When the user clicks on the button, 
+toggle between hiding and showing the dropdown content */
+function myFunction() {
+  document.getElementById("myDropdown").classList.toggle("show");
+}
+
+function filterFunction() {
+  const input = document.getElementById("myInput");
+  const filter = input.value.toUpperCase();
+  const div = document.getElementById("myDropdown");
+  const a = div.getElementsByTagName("a");
+  for (let i = 0; i < a.length; i++) {
+    txtValue = a[i].textContent || a[i].innerText;
+    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+      a[i].style.display = "";
+    } else {
+      a[i].style.display = "none";
+    }
+  }
+}
+</script>
 </th>
 <th>
 <h1>Platinum Kaizo AI Move Scoring</h1>
@@ -501,7 +581,9 @@
 			for Platinum Kaizo play.
 			During the initial deployment some information in this briefing, and the subsequent move choice scoring may
 			reflect that - please report any issues to BPark16 on Discord</p>
-		<h2>Overview<br>Please Read</h2>
+		<h2><a href="https://docs.google.com/spreadsheets/d/1qe0330gwFYIBfPcrA4PSY3zl-FfIYSx2UzSKyB7JfrQ/edit?gid=526547580#gid=526547580" target="_blank">Move Scoring Site</a><br>Make a copy to use, and read the Introduction Page</h2>
+
+		<h1>Overview<br>Please Read</h1>
 		<p>This page will look up trainer battle AI procedures for the
 			Generation IV Pokémon romhack – Pokémon Platinum Kaizo.</p>
 
@@ -754,8 +836,8 @@
 			
 			<h4>Excluded moves</h4>
 			
-			<p>These moves are not accepted for damage calculation. Any attempt to calculate their damage will result in a damage of 0, <em>except</em> when checking the damage of the move previously used by another Pokémon (as in Copycat or Me First). If calculated in this way, moves with a nonregular base power such as Fling, Present, or Flail will be treated as having a base power of 1. Full HP will be assumed for Eruption and Water Spout. Magnitude uniquely will generate a random power level if its damage is calculated in this way.</p>
-			<p><b>Any move that does not check for damage is NOT considered by other moves when checking for highest damage in the Eval Att Flag</b></p>
+			<p>These moves are not accepted for damage calculation. Any attempt to calculate their damage will result in a damage of 0, <em>except</em> when checking the damage of the move previously used by another Pokémon (as in Copycat or Me First). If calculated in this way, moves with a nonregular base power such as Fling, Present, Flail, or Sheer Cold will be treated as having a base power of 1. Full HP will be assumed for Eruption and Water Spout. Magnitude uniquely will generate a random power level if its damage is calculated in this way.</p>
+<p><b>Any move that does not check for damage is NOT considered by other moves when checking for highest damage in the Eval Att Flag</b></p>
 			
 			<ul>
 				<li>Guillotine</li>
